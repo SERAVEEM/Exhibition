@@ -1,62 +1,79 @@
 <section class="artist" id="artist" data-reveal>
-  <div class="container artist-grid">
-    <figure class="artist-portrait-col reveal-fade" style="--delay: 80ms;">
-      <div class="media-frame portrait-box" data-parallax>
-        <img
-          src="/images/artist-anung.png"
-          alt="Portrait of Anung standing beneath an illuminated architectural archway at night"
-          width="640"
-          height="640"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <figcaption class="mono-index">PORTRAIT   /   ANUNG   /   INTERIOR DESIGN STUDENT</figcaption>
-    </figure>
+  <div class="container artist-wrap">
+    <div class="rule section-top-rule" aria-hidden="true"></div>
 
-    <div class="artist-bio-col">
-      <div class="artist-heading-group">
-        <p class="mono-index reveal-fade" style="--delay: 0ms;">03   MEET THE ARTIST</p>
+    <div class="artist-grid">
+      <div class="artist-heading-group reveal-fade" style="--delay: 0ms;">
+        <p class="eyebrow">The artist</p>
         <h2 class="artist-name">
           <span class="reveal-mask">
             <span class="reveal-line">Anung</span>
           </span>
         </h2>
-        <p class="artist-role reveal-fade" style="--delay: 100ms;">
+        <p class="artist-role">
           Spatial Designer and Exhibition Creator, Sebelas Maret University
         </p>
       </div>
 
-      <blockquote class="artist-quote">
-        <span class="reveal-mask">
-          <span class="reveal-line" style="transition-delay: 120ms;">
-            “I wanted visitors to forget they were standing inside upcycled waste until the space made them feel something first.”
-          </span>
-        </span>
-      </blockquote>
+      <figure class="artist-portrait-col reveal-fade" style="--delay: 80ms;">
+        <div class="media-frame portrait-box" data-parallax>
+          <img
+            src="/images/artist-anung.png"
+            alt="Portrait of Anung standing beneath an illuminated architectural archway at night"
+            width="640"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="mono-index">PORTRAIT &nbsp;&nbsp;/&nbsp;&nbsp; ANUNG &nbsp;&nbsp;/&nbsp;&nbsp; INTERIOR DESIGN STUDENT</figcaption>
+      </figure>
 
-      <p class="artist-bio reveal-fade" style="--delay: 180ms;">
-        Developed as an academic interior design studio thesis, this exhibition reimagines Lokale Museum through the lens of circular craft. Every partition, acoustic wall, and display pedestal asks how cultural institutions can honor heritage without exhausting new material resources.
-      </p>
+      <div class="artist-details-col">
+        <p class="artist-bio reveal-fade" style="--delay: 120ms;">
+          Developed as an academic interior design studio thesis, this exhibition reimagines Lokale Museum through the lens of circular craft. Every partition, acoustic wall, and display pedestal asks how cultural institutions can honor heritage without exhausting new material resources.
+        </p>
 
-      <dl class="artist-meta reveal-fade" style="--delay: 240ms;">
-        <div class="meta-cell">
-          <dt class="mono-index">INSTITUTION</dt>
-          <dd>Sebelas Maret University</dd>
+        <dl class="artist-meta reveal-fade" style="--delay: 180ms;">
+          <div class="meta-cell">
+            <dt class="mono-index">INSTITUTION</dt>
+            <dd>Sebelas Maret University</dd>
+          </div>
+          <div class="meta-cell">
+            <dt class="mono-index">PROJECT SCOPE</dt>
+            <dd>Museum Interior Redesign</dd>
+          </div>
+          <div class="meta-cell">
+            <dt class="mono-index">CORE THEME</dt>
+            <dd>Upcycled Waste as Spatial Art</dd>
+          </div>
+          <div class="meta-cell">
+            <dt class="mono-index">EXHIBITION YEAR</dt>
+            <dd>2026</dd>
+          </div>
+        </dl>
+
+        <div class="cta-row reveal-fade" style="--delay: 240ms;">
+          <a class="cta-primary" href="mailto:anungarman@gmail.com">
+            <span>Email Anung</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+            </svg>
+          </a>
+          <a
+            class="cta-secondary"
+            href="https://instagram.com/anung005"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Instagram @anung005</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+            </svg>
+          </a>
+          <a class="cta-email-link" href="mailto:anungarman@gmail.com">anungarman@gmail.com</a>
         </div>
-        <div class="meta-cell">
-          <dt class="mono-index">PROJECT SCOPE</dt>
-          <dd>Museum Interior Redesign</dd>
-        </div>
-        <div class="meta-cell">
-          <dt class="mono-index">CORE THEME</dt>
-          <dd>Upcycled Waste as Spatial Art</dd>
-        </div>
-        <div class="meta-cell">
-          <dt class="mono-index">EXHIBITION YEAR</dt>
-          <dd>2026</dd>
-        </div>
-      </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -64,22 +81,38 @@
 <style>
   .artist {
     width: 100%;
-    background: var(--surface-primary);
-    padding: var(--space-900) var(--gutter);
+    background: var(--surface-canvas);
+    padding: 128px var(--gutter);
+  }
+
+  .artist-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .section-top-rule {
+    display: none;
   }
 
   .artist-grid {
     display: grid;
     grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-    gap: var(--space-800);
-    align-items: center;
+    grid-template-areas:
+      'portrait heading'
+      'portrait details';
+    grid-template-rows: auto 1fr;
+    column-gap: 80px;
+    row-gap: 36px;
+    align-items: start;
   }
 
   .artist-portrait-col {
+    grid-area: portrait;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-200);
+    gap: 16px;
   }
 
   .portrait-box {
@@ -90,22 +123,19 @@
     margin: 0;
   }
 
-  .artist-bio-col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-400);
-  }
-
   .artist-heading-group {
+    grid-area: heading;
+    align-self: end;
     display: flex;
     flex-direction: column;
-    gap: var(--space-100);
+    gap: 12px;
+    padding-top: 72px;
   }
 
   .artist-name {
     margin: 0;
-    font-size: clamp(36px, 3.2vw, 48px);
-    font-weight: 600;
+    font-size: clamp(34px, 3.6vw, 64px);
+    font-weight: 400;
     line-height: 1;
     letter-spacing: -0.03em;
     color: var(--text-primary);
@@ -114,68 +144,217 @@
   .artist-role {
     margin: 0;
     font-size: 18px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 28px;
     color: var(--text-secondary);
   }
 
-  .artist-quote {
-    margin: 0;
-    font-size: clamp(20px, 1.8vw, 24px);
-    font-weight: 600;
-    line-height: 1.33;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
+  .artist-details-col {
+    grid-area: details;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
   }
 
   .artist-bio {
     margin: 0;
-    font-size: 16px;
-    line-height: 24px;
-    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--text-bio);
   }
 
   .artist-meta {
     margin: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--space-600);
+    border-top: 1px solid var(--border-subtle);
   }
 
   .meta-cell {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: var(--space-200) 0;
-    border-top: 1px solid var(--border-subtle);
+    padding: 16px 24px 16px 0;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .meta-cell dd {
     margin: 0;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 24px;
     color: var(--text-primary);
   }
 
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 0;
+    font-size: 14px;
+    line-height: 20px;
+    transition:
+      background-color 250ms var(--ease-gallery),
+      border-color 250ms var(--ease-gallery),
+      color 250ms var(--ease-gallery),
+      transform 180ms var(--ease-gallery);
+  }
+
+  .cta-primary {
+    background: var(--surface-light);
+    color: var(--text-dark);
+    border: 1px solid var(--surface-light);
+  }
+
+  .cta-primary:hover {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .cta-secondary {
+    background: transparent;
+    color: var(--text-lead);
+    border: 1px solid var(--border-cta);
+    font-size: 13px;
+  }
+
+  .cta-secondary:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+  }
+
+  .cta-primary:active,
+  .cta-secondary:active {
+    transform: translateY(1px);
+  }
+
+  .cta-email-link {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-tertiary);
+    transition: color 250ms var(--ease-gallery);
+  }
+
+  .cta-email-link:hover {
+    color: var(--text-primary);
+  }
+
+  /* Tablet 834 */
   @media (max-width: 1024px) {
-    .artist-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-600);
+    .artist {
+      padding: 80px 48px;
     }
 
-    .artist-portrait-col {
-      max-width: 480px;
+    .artist-wrap {
+      gap: 40px;
+    }
+
+    .section-top-rule {
+      display: block;
+    }
+
+    .artist-grid {
+      grid-template-columns: 290px minmax(0, 1fr);
+      column-gap: 36px;
+      row-gap: 24px;
+    }
+
+    .portrait-box {
+      aspect-ratio: 290 / 360;
+    }
+
+    .artist-heading-group {
+      padding-top: 0;
+      align-self: start;
+    }
+
+    .artist-name {
+      font-size: 48px;
+    }
+
+    .artist-role,
+    .artist-bio {
+      font-size: 15px;
+      line-height: 24px;
+    }
+
+    .artist-details-col {
+      gap: 28px;
+    }
+
+    .meta-cell dd {
+      font-size: 14px;
     }
   }
 
-  @media (max-width: 768px) {
+  /* Mobile 390 */
+  @media (max-width: 640px) {
     .artist {
-      padding: var(--space-700) 16px;
+      padding: 56px 24px;
+    }
+
+    .artist-wrap {
+      gap: 28px;
+    }
+
+    .artist-grid {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'heading'
+        'portrait'
+        'details';
+      row-gap: 28px;
+    }
+
+    .artist-name {
+      font-size: 34px;
+      line-height: 38px;
+    }
+
+    .artist-role {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .portrait-box {
+      height: 400px;
+      aspect-ratio: auto;
     }
 
     .artist-meta {
       grid-template-columns: 1fr;
+    }
+
+    .meta-cell {
+      padding: 12px 0;
+    }
+
+    .cta-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding-top: 0;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+      width: 100%;
+    }
+
+    .cta-email-link {
+      align-self: flex-start;
     }
   }
 </style>

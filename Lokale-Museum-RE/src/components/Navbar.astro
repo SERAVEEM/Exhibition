@@ -9,10 +9,40 @@
   </nav>
 </header>
 
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-top">
+    <a class="mobile-menu-brand mobile-menu-link" href="#top">EXHIB</a>
+    <button
+      type="button"
+      class="mobile-menu-close"
+      data-menu-close
+      aria-label="Close menu"
+    >
+      <span>Close</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a class="mobile-menu-item mobile-menu-link" href="#concept" style="--i: 0;">Concept</a>
+    <a class="mobile-menu-item mobile-menu-link" href="#spaces" style="--i: 1;">Spaces</a>
+    <a class="mobile-menu-item mobile-menu-link" href="#artist" style="--i: 2;">Artist</a>
+  </nav>
+
+  <div class="mobile-menu-footer">
+    <a href="mailto:anungarman@gmail.com">anungarman@gmail.com</a>
+    <a href="https://instagram.com/anung005" target="_blank" rel="noreferrer">@anung005</a>
+    <p class="mobile-menu-note">Lokale Museum / Sebelas Maret University</p>
+  </div>
+</div>
+
 <style>
   .site-nav {
     width: 100%;
-    padding: var(--space-500) var(--gutter) var(--space-400);
+    background: var(--surface-canvas);
+    padding: 40px var(--gutter) 32px;
   }
 
   .nav-inner {
@@ -22,13 +52,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-400);
+    gap: 32px;
   }
 
   .nav-brand {
     font-family: var(--font-sans);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 24px;
     color: var(--text-primary);
   }
@@ -39,13 +69,13 @@
     padding: 0;
     display: flex;
     align-items: center;
-    gap: clamp(20px, 3vw, 40px);
+    gap: 40px;
   }
 
   .nav-link {
     font-family: var(--font-sans);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 20px;
     color: var(--text-secondary);
     transition: color 300ms var(--ease-gallery);
@@ -54,5 +84,132 @@
   .nav-link.is-active,
   .nav-link:hover {
     color: var(--text-primary);
+  }
+
+  /* Full-screen Mobile Menu Overlay */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 24px 36px;
+    background: rgba(0, 0, 0, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 350ms var(--ease-gallery),
+      visibility 350ms var(--ease-gallery);
+  }
+
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+
+  .mobile-menu-brand {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px;
+    color: var(--text-primary);
+  }
+
+  .mobile-menu-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px;
+    background: var(--surface-canvas);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0;
+    font-size: 14px;
+    line-height: 20px;
+    transition: border-color 250ms var(--ease-gallery);
+  }
+
+  .mobile-menu-close:hover {
+    border-color: var(--text-primary);
+  }
+
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .mobile-menu-item {
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 44px;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 450ms var(--ease-gallery),
+      transform 500ms var(--ease-gallery);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+
+  .mobile-menu.is-open .mobile-menu-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .mobile-menu-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  .mobile-menu-note {
+    margin: 6px 0 0;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-tertiary);
+  }
+
+  @media (max-width: 1024px) {
+    .site-nav {
+      padding: 28px 48px 24px;
+    }
+
+    .nav-links {
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-nav {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu-item {
+      transform: none;
+      transition-property: opacity;
+    }
   }
 </style>

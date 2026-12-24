@@ -1,66 +1,78 @@
-<section class="concept" id="concept" data-reveal>
-  <div class="concept-grid container">
-    <div class="concept-copy">
-      <p class="mono-index reveal-fade" style="--delay: 0ms;">01   CURATORIAL STATEMENT</p>
+---
+const streams = [
+  ['Reclaimed Timber', 'Acoustic baffles & wall joinery'],
+  ['Post-Consumer Paper', 'Compressed monolith plinths'],
+  ['Recycled Polymers', 'Carved shadow lattice screens'],
+  ['Recycled Textile Felt', 'Resonant performance backdrop'],
+  ['Reclaimed Dark Stone', 'Terrazzo floors & plinth bases'],
+];
 
-      <h2 class="concept-heading">
-        <span class="reveal-mask">
-          <span class="reveal-line">Every piece of waste</span>
-        </span>
-        <span class="reveal-mask">
-          <span class="reveal-line" style="transition-delay: 90ms;">carries a second life</span>
-        </span>
-      </h2>
+const quoteWords = [
+  'I', 'wanted', 'visitors', 'to', 'forget', 'they', 'were',
+  'standing', 'inside', 'upcycled', 'waste', 'until', 'the',
+  'space', 'made', 'them', 'feel', 'something', 'first.',
+];
+---
 
-      <p class="concept-body reveal-fade" style="--delay: 140ms;">
-        Cities discard tons of timber offcuts, plastic polymers, paper pulp, and industrial metal every week. Rather than hiding that material trail, this redesign turns reclaimed matter into the architectural skin of the museum itself.
-      </p>
-
-      <p class="concept-body reveal-fade" style="--delay: 200ms;">
-        Each gallery room translates a distinct waste stream into spatial atmosphere: acoustic baffles, carved lattice screens, monolithic plinths, and archival shelving built to honor cultural memory while questioning consumption.
-      </p>
-
-      <div class="pillars reveal-fade" style="--delay: 260ms;">
-        <div class="pillar">
-          <span class="mono-index pillar-num">01</span>
-          <div>
-            <h3 class="pillar-title">Material Recovery</h3>
-            <p class="pillar-desc">Post consumer paper, salvaged wood, and recycled polymers</p>
-          </div>
-        </div>
-        <div class="pillar">
-          <span class="mono-index pillar-num">02</span>
-          <div>
-            <h3 class="pillar-title">Spatial Atmosphere</h3>
-            <p class="pillar-desc">Diffused ceiling light, deep shadow, and calibrated acoustics</p>
-          </div>
-        </div>
-        <div class="pillar">
-          <span class="mono-index pillar-num">03</span>
-          <div>
-            <h3 class="pillar-title">Museum Renewal</h3>
-            <p class="pillar-desc">Reimagining Lokale Museum as an immersive story route</p>
-          </div>
-        </div>
+<section class="concept" id="concept">
+  <div class="container concept-stack">
+    <div class="concept-top" data-reveal>
+      <div class="concept-header reveal-fade" style="--delay: 0ms;">
+        <p class="eyebrow">Curatorial concept</p>
+        <div class="rule" aria-hidden="true"></div>
       </div>
+
+      <div class="concept-copy-group reveal-fade" style="--delay: 80ms;">
+        <p class="concept-narrative">
+          Every gallery room translates an urban waste stream into spatial atmosphere, turning salvaged timber, paper pulp, and recycled polymers into quiet museum architecture.
+        </p>
+
+        <dl class="streams-table">
+          {streams.map(([name, role]) => (
+            <div class="stream-row">
+              <dt>{name}</dt>
+              <dd>{role}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <figure class="concept-media reveal-fade" style="--delay: 140ms;">
+        <div class="media-frame concept-image-box" data-parallax>
+          <img
+            src="/images/zone-02-lattice.png"
+            alt="Shadow Lattice Passage, perforated composite screens filtering light into dark stone"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="concept-caption">
+          <span class="mono-index">02 / 07 &nbsp;&nbsp;SHADOW LATTICE PASSAGE</span>
+          <span class="caption-desc">Reclaimed composite screens filter light into dark stone</span>
+        </figcaption>
+      </figure>
     </div>
 
-    <figure class="concept-media reveal-fade" style="--delay: 120ms;">
-      <div class="media-frame concept-image-box" data-parallax>
-        <img
-          src="/images/zone-02-lattice.png"
-          alt="Shadow Lattice Passage, perforated composite screens filtering light into dark stone"
-          width="1280"
-          height="720"
-          loading="lazy"
-          decoding="async"
-        />
+    <div class="quote-band" data-manifesto data-reveal>
+      <div class="quote-spacer" aria-hidden="true"></div>
+      <div class="quote-col reveal-fade" style="--delay: 100ms;">
+        <blockquote class="pull-quote">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="quote-text">
+            {quoteWords.map((word) => (
+              <span class="manifesto-word" data-manifesto-word>{word} </span>
+            ))}
+            <span class="manifesto-word" data-manifesto-word aria-hidden="true">“</span>
+          </p>
+        </blockquote>
+        <p class="quote-attribution">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Anung, Interior Design Thesis 2026</span>
+        </p>
       </div>
-      <figcaption class="concept-caption">
-        <span class="mono-index">02 / 07   SHADOW LATTICE PASSAGE</span>
-        <span class="caption-desc">Reclaimed composite screens filter light into dark stone</span>
-      </figcaption>
-    </figure>
+    </div>
   </div>
 </section>
 
@@ -68,94 +80,94 @@
   .concept {
     width: 100%;
     background: var(--surface-canvas);
-    padding: var(--space-900) var(--gutter);
+    padding: 128px var(--gutter) 144px;
   }
 
-  .concept-grid {
+  .concept-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+  }
+
+  /* Desktop 1920 grid: Left column (header + copy + table), Right column (Zone 02) */
+  .concept-top {
     display: grid;
-    grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
-    gap: var(--space-700);
-    align-items: center;
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    grid-template-areas:
+      'header media'
+      'copy   media';
+    grid-template-rows: auto 1fr;
+    column-gap: 64px;
+    row-gap: 40px;
+    align-items: start;
   }
 
-  .concept-copy {
+  .concept-header {
+    grid-area: header;
     display: flex;
     flex-direction: column;
-    gap: var(--space-400);
+    gap: 20px;
   }
 
-  .mono-index {
-    margin: 0;
+  .concept-copy-group {
+    grid-area: copy;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
   }
 
-  .concept-heading {
+  .concept-narrative {
     margin: 0;
-    font-size: clamp(32px, 3vw, 48px);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .concept-body {
-    margin: 0;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 400;
-    line-height: 24px;
-    color: var(--text-secondary);
+    line-height: 28px;
+    color: var(--text-lead);
   }
 
-  .pillars {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .pillar {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-300);
-    padding: var(--space-200) 0;
+  .streams-table {
+    margin: 0;
     border-top: 1px solid var(--border-subtle);
   }
 
-  .pillar-num {
-    width: 32px;
-    flex-shrink: 0;
-    padding-top: 3px;
+  .stream-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 49px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 14px;
+    line-height: 20px;
   }
 
-  .pillar-title {
-    margin: 0 0 4px;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 24px;
+  .stream-row dt {
     color: var(--text-primary);
   }
 
-  .pillar-desc {
+  .stream-row dd {
     margin: 0;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    color: var(--text-secondary);
+    color: var(--text-muted-row);
+    text-align: right;
   }
 
   .concept-media {
+    grid-area: media;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-200);
+    gap: 16px;
   }
 
   .concept-image-box {
-    aspect-ratio: 916 / 620;
+    aspect-ratio: 1056 / 716;
   }
 
   .concept-caption {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-300);
+    gap: 24px;
   }
 
   .caption-desc {
@@ -164,22 +176,197 @@
     color: var(--text-secondary);
   }
 
+  /* Artist Pull-Quote aligned beneath Zone 02 media */
+  .quote-band {
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  .quote-col {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .pull-quote {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .quote-mark {
+    flex-shrink: 0;
+    font-size: clamp(32px, 3vw, 52px);
+    line-height: 1.19;
+    color: var(--text-tertiary);
+  }
+
+  .quote-text {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 52px);
+    font-weight: 400;
+    line-height: 1.19;
+    letter-spacing: -0.02em;
+    color: var(--text-quote);
+    text-wrap: pretty;
+  }
+
+  .manifesto-word {
+    opacity: 0.25;
+    transition: opacity 420ms var(--ease-gallery);
+    will-change: opacity;
+  }
+
+  .manifesto-word.is-lit {
+    opacity: 1;
+  }
+
+  .quote-attribution {
+    margin: 0;
+    padding-left: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: var(--text-primary);
+  }
+
+  /* Tablet 834 */
   @media (max-width: 1024px) {
-    .concept-grid {
+    .concept {
+      padding: 80px 48px 88px;
+    }
+
+    .concept-stack {
+      gap: 64px;
+    }
+
+    .concept-top {
       grid-template-columns: 1fr;
-      gap: var(--space-600);
+      grid-template-areas:
+        'header'
+        'copy'
+        'media';
+      row-gap: 28px;
+    }
+
+    .concept-copy-group {
+      display: grid;
+      grid-template-columns: minmax(0, 300fr) minmax(0, 398fr);
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    .concept-narrative {
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .concept-image-box {
+      aspect-ratio: 738 / 500;
+    }
+
+    .quote-band {
+      grid-template-columns: 120px minmax(0, 1fr);
+      column-gap: 32px;
+    }
+
+    .quote-mark,
+    .quote-text {
+      font-size: 36px;
+      line-height: 44px;
     }
   }
 
-  @media (max-width: 768px) {
+  /* Mobile 390 */
+  @media (max-width: 640px) {
     .concept {
-      padding: var(--space-700) 16px;
+      padding: 40px 24px 64px;
+    }
+
+    .concept-stack {
+      gap: 44px;
+    }
+
+    .concept-top {
+      row-gap: 28px;
+    }
+
+    .concept-header {
+      gap: 16px;
+    }
+
+    .concept-copy-group {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 16px;
+    }
+
+    .stream-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 0;
+    }
+
+    .stream-row dd {
+      text-align: left;
+    }
+
+    .concept-image-box {
+      height: 250px;
+      aspect-ratio: auto;
     }
 
     .concept-caption {
       flex-direction: column;
       align-items: flex-start;
-      gap: 6px;
+      gap: 4px;
+    }
+
+    .caption-desc {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .quote-band {
+      grid-template-columns: 1fr;
+      padding-top: 8px;
+    }
+
+    .quote-spacer {
+      display: none;
+    }
+
+    .quote-col {
+      gap: 20px;
+    }
+
+    .pull-quote {
+      gap: 10px;
+    }
+
+    .quote-mark,
+    .quote-text {
+      font-size: 26px;
+      line-height: 34px;
+    }
+
+    .quote-attribution {
+      padding-left: 0;
+      font-size: 13px;
     }
   }
 </style>

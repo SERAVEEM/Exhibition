@@ -1,8 +1,10 @@
 <section class="journey" id="spaces">
   <div class="container journey-inner">
+    <div class="rule section-top-rule" aria-hidden="true"></div>
+
     <header class="journey-header" data-reveal>
       <div class="journey-title-block">
-        <p class="mono-index reveal-fade" style="--delay: 0ms;">02   THE EXHIBITION ROUTE</p>
+        <p class="eyebrow reveal-fade" style="--delay: 0ms;">Spatial journey</p>
         <h2 class="journey-heading">
           <span class="reveal-mask">
             <span class="reveal-line">Walking through seven</span>
@@ -31,7 +33,7 @@
       </div>
       <div class="spread-meta-row">
         <div class="spread-title-block">
-          <p class="mono-index reveal-fade" style="--delay: 60ms;">03 / 07   SPOTLIGHT GALLERY</p>
+          <p class="mono-index reveal-fade" style="--delay: 60ms;">03 / 07 &nbsp;&nbsp;SPOTLIGHT GALLERY</p>
           <h3 class="spread-heading">
             <span class="reveal-mask">
               <span class="reveal-line">The Monolith Plinth</span>
@@ -58,7 +60,7 @@
           />
         </div>
         <div class="pair-meta">
-          <p class="mono-index reveal-fade" style="--delay: 60ms;">04 / 07   ARCHIVAL CORRIDOR</p>
+          <p class="mono-index reveal-fade" style="--delay: 60ms;">04 / 07 &nbsp;&nbsp;ARCHIVAL CORRIDOR</p>
           <h3 class="pair-heading">
             <span class="reveal-mask">
               <span class="reveal-line">The Sound Archive</span>
@@ -82,7 +84,7 @@
           />
         </div>
         <div class="pair-meta">
-          <p class="mono-index reveal-fade" style="--delay: 60ms;">05 / 07   SENSORY ROOM</p>
+          <p class="mono-index reveal-fade" style="--delay: 60ms;">05 / 07 &nbsp;&nbsp;SENSORY ROOM</p>
           <h3 class="pair-heading">
             <span class="reveal-mask">
               <span class="reveal-line">The Listening Chamber</span>
@@ -96,10 +98,10 @@
     </div>
 
     <!-- Zone 06: Ceremonial Resonance Stage -->
-    <article class="spread-wide" data-reveal>
+    <article class="spread-wide stage-spread" data-reveal>
       <div class="spread-header-row">
         <div class="spread-title-block">
-          <p class="mono-index reveal-fade" style="--delay: 0ms;">06 / 07   PERFORMANCE CHAMBER</p>
+          <p class="mono-index reveal-fade" style="--delay: 0ms;">06 / 07 &nbsp;&nbsp;PERFORMANCE CHAMBER</p>
           <h3 class="spread-heading">
             <span class="reveal-mask">
               <span class="reveal-line">Ceremonial Resonance Stage</span>
@@ -127,7 +129,7 @@
       </div>
     </article>
 
-    <!-- Zone 07: The Living Collection Wall (top toolbar cropped cleanly) -->
+    <!-- Zone 07: The Living Collection Wall (top 10% toolbar cropped cleanly to match Figma) -->
     <article class="spread-split" data-reveal>
       <div class="media-frame img-zone-07" data-parallax>
         <img
@@ -141,7 +143,7 @@
         />
       </div>
       <div class="split-copy">
-        <p class="mono-index reveal-fade" style="--delay: 0ms;">07 / 07   COLLECTION LIBRARY</p>
+        <p class="mono-index reveal-fade" style="--delay: 0ms;">07 / 07 &nbsp;&nbsp;COLLECTION LIBRARY</p>
         <h3 class="split-heading">
           <span class="reveal-mask">
             <span class="reveal-line">The Living</span>
@@ -176,13 +178,17 @@
   .journey {
     width: 100%;
     background: var(--surface-canvas);
-    padding: var(--space-900) var(--gutter);
+    padding: 128px var(--gutter);
   }
 
   .journey-inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-900);
+    gap: 128px;
+  }
+
+  .section-top-rule {
+    display: none;
   }
 
   .mono-index {
@@ -193,21 +199,21 @@
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: var(--space-700);
+    gap: 64px;
   }
 
   .journey-title-block {
     display: flex;
     flex-direction: column;
-    gap: var(--space-200);
+    gap: 20px;
   }
 
   .journey-heading {
     margin: 0;
-    font-size: clamp(32px, 3vw, 48px);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-size: clamp(30px, 2.8vw, 52px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     color: var(--text-primary);
   }
 
@@ -215,14 +221,14 @@
     margin: 0;
     max-width: 480px;
     font-size: 16px;
-    line-height: 24px;
+    line-height: 26px;
     color: var(--text-secondary);
   }
 
   .spread-wide {
     display: flex;
     flex-direction: column;
-    gap: var(--space-300);
+    gap: 24px;
   }
 
   .img-zone-03 {
@@ -238,7 +244,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-600);
+    gap: 48px;
   }
 
   .spread-header-row {
@@ -248,13 +254,13 @@
   .spread-title-block {
     display: flex;
     flex-direction: column;
-    gap: var(--space-75);
+    gap: 8px;
   }
 
   .spread-heading {
     margin: 0;
-    font-size: clamp(24px, 2vw, 30px);
-    font-weight: 600;
+    font-size: clamp(22px, 1.8vw, 30px);
+    font-weight: 400;
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: var(--text-primary);
@@ -278,8 +284,8 @@
 
   .spread-pair {
     display: grid;
-    grid-template-columns: minmax(0, 680px) minmax(0, 1fr);
-    gap: var(--space-700);
+    grid-template-columns: minmax(0, 680fr) minmax(0, 856fr);
+    gap: 64px;
     align-items: start;
   }
 
@@ -287,11 +293,11 @@
   .pair-right {
     display: flex;
     flex-direction: column;
-    gap: var(--space-300);
+    gap: 24px;
   }
 
   .pair-right {
-    padding-top: var(--space-700);
+    padding-top: 64px;
   }
 
   .img-zone-04 {
@@ -305,13 +311,13 @@
   .pair-meta {
     display: flex;
     flex-direction: column;
-    gap: var(--space-100);
+    gap: 12px;
   }
 
   .pair-heading {
     margin: 0;
     font-size: 24px;
-    font-weight: 600;
+    font-weight: 400;
     line-height: 32px;
     letter-spacing: -0.01em;
     color: var(--text-primary);
@@ -320,7 +326,6 @@
   .pair-body {
     margin: 0;
     font-size: 14px;
-    font-weight: 500;
     line-height: 20px;
     color: var(--text-secondary);
   }
@@ -328,13 +333,13 @@
   .stage-specs {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-200) var(--space-500);
+    gap: 12px 40px;
   }
 
   .spread-split {
     display: grid;
-    grid-template-columns: minmax(0, 960px) minmax(0, 1fr);
-    gap: var(--space-700);
+    grid-template-columns: minmax(0, 960fr) minmax(0, 576fr);
+    gap: 64px;
     align-items: center;
   }
 
@@ -342,7 +347,7 @@
     aspect-ratio: 960 / 580;
   }
 
-  /* Cleanly crop the SketchUp top toolbar out of the frame */
+  /* Cleanly crop the SketchUp top 10% toolbar out of the frame (matches Figma CROP matrix) */
   .img-zone-07 .crop-top-toolbar {
     position: absolute;
     left: 0;
@@ -356,14 +361,14 @@
   .split-copy {
     display: flex;
     flex-direction: column;
-    gap: var(--space-300);
+    gap: 24px;
   }
 
   .split-heading {
     margin: 0;
-    font-size: clamp(28px, 2.4vw, 36px);
-    font-weight: 600;
-    line-height: 1.11;
+    font-size: clamp(26px, 2.2vw, 36px);
+    font-weight: 400;
+    line-height: 1.12;
     letter-spacing: -0.02em;
     color: var(--text-primary);
   }
@@ -377,17 +382,16 @@
 
   .specs {
     margin: 0;
-    display: flex;
-    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .spec-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-200);
-    padding: var(--space-100) 0;
-    border-top: 1px solid var(--border-subtle);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .spec-row dd {
@@ -397,39 +401,103 @@
     color: var(--text-primary);
   }
 
-  @media (max-width: 1100px) {
+  /* Tablet 834 */
+  @media (max-width: 1024px) {
+    .journey {
+      padding: 80px 48px;
+    }
+
+    .journey-inner {
+      gap: 72px;
+    }
+
+    .section-top-rule {
+      display: block;
+    }
+
     .journey-header,
     .spread-meta-row,
     .spread-header-row {
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--space-300);
+      gap: 20px;
     }
 
-    .spread-pair,
+    .journey-heading {
+      font-size: 36px;
+      line-height: 40px;
+    }
+
+    .spread-pair {
+      gap: 32px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pair-right {
+      padding-top: 32px;
+    }
+
     .spread-split {
       grid-template-columns: 1fr;
-      gap: var(--space-600);
+      gap: 24px;
+    }
+
+    .img-zone-07 {
+      aspect-ratio: 738 / 440;
+    }
+  }
+
+  /* Mobile 390 */
+  @media (max-width: 640px) {
+    .journey {
+      padding: 56px 24px;
+    }
+
+    .journey-inner {
+      gap: 56px;
+    }
+
+    .journey-heading {
+      font-size: 30px;
+      line-height: 34px;
+    }
+
+    .journey-intro,
+    .spread-body,
+    .spread-body-sm,
+    .split-body {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .spread-pair {
+      grid-template-columns: 1fr;
+      gap: 56px;
     }
 
     .pair-right {
       padding-top: 0;
     }
-  }
 
-  @media (max-width: 768px) {
-    .journey {
-      padding: var(--space-700) 16px;
+    .stage-spread .img-zone-06 {
+      order: 1;
     }
 
-    .journey-inner {
-      gap: var(--space-700);
+    .stage-spread .spread-header-row {
+      order: 2;
+    }
+
+    .stage-spread .stage-specs {
+      order: 3;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .spec-row {
       flex-direction: column;
       align-items: flex-start;
       gap: 4px;
+      padding: 12px 0;
     }
   }
 </style>

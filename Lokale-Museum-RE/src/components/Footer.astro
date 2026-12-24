@@ -1,5 +1,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
+    <div class="rule" aria-hidden="true"></div>
+
     <div class="footer-top">
       <div class="footer-credit">
         <p class="credit-title">Anung, Interior Design Exhibition</p>
@@ -31,32 +33,32 @@
   .site-footer {
     width: 100%;
     background: var(--surface-canvas);
-    padding: var(--space-800) var(--gutter) var(--space-600);
+    padding: 64px var(--gutter) 48px;
   }
 
   .footer-inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-700);
+    gap: 64px;
   }
 
   .footer-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-600);
+    gap: 48px;
   }
 
   .footer-credit {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
   .credit-title {
     margin: 0;
     font-size: 18px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 28px;
     color: var(--text-primary);
   }
@@ -71,9 +73,8 @@
   .footer-nav {
     display: flex;
     align-items: center;
-    gap: var(--space-400);
+    gap: 32px;
     font-size: 14px;
-    font-weight: 500;
     line-height: 20px;
     color: var(--text-secondary);
   }
@@ -88,17 +89,15 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
-    font-family: var(--font-mono);
     font-size: 14px;
     line-height: 20px;
-    letter-spacing: 0.02em;
     color: var(--text-secondary);
   }
 
   .footer-wordmark {
     margin: 0;
-    font-size: clamp(72px, 10vw, 128px);
-    font-weight: 600;
+    font-size: 128px;
+    font-weight: 400;
     line-height: 1;
     letter-spacing: -0.04em;
     color: var(--text-primary);
@@ -108,7 +107,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-400);
+    gap: 32px;
   }
 
   .footer-note {
@@ -117,20 +116,42 @@
     color: var(--text-tertiary);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
     .site-footer {
-      padding: var(--space-700) 16px var(--space-500);
+      padding: 48px 48px 40px;
+    }
+
+    .footer-inner {
+      gap: 48px;
+    }
+
+    .footer-wordmark {
+      font-size: 88px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-footer {
+      padding: 40px 24px 32px;
+    }
+
+    .footer-inner {
+      gap: 32px;
     }
 
     .footer-top,
     .footer-bottom {
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--space-300);
+      gap: 20px;
     }
 
     .footer-contact {
       align-items: flex-start;
+    }
+
+    .footer-wordmark {
+      font-size: 64px;
     }
   }
 </style>
