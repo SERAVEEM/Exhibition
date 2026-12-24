@@ -20,21 +20,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: Lokale-Museum-RE/package-lock.json
       - name: Install dependencies
+        working-directory: Lokale-Museum-RE
         run: npm ci
       - name: Build site
+        working-directory: Lokale-Museum-RE
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./Lokale-Museum-RE/dist
 
   deploy:
     environment:
@@ -45,4 +50,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
