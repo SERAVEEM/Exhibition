@@ -25,12 +25,12 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: Lokale-Museum-RE/package-lock.json
       - name: Install dependencies
         working-directory: Lokale-Museum-RE
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Build site
         working-directory: Lokale-Museum-RE
         env:
