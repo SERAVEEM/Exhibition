@@ -1,0 +1,342 @@
+<section class="hero" id="top" data-hero>
+  <div class="hero-header">
+    <h1 class="hero-title">
+      <span class="reveal-mask">
+        <span class="hero-title-line" style="animation-delay: 0ms;">Discarded matter</span>
+      </span>
+      <span class="reveal-mask">
+        <span class="hero-title-line" style="animation-delay: 110ms;">reimagined as space</span>
+      </span>
+    </h1>
+  </div>
+
+  <div class="hero-pin-track" data-hero-track>
+    <div class="hero-pin-inner" data-hero-inner>
+      <div class="hero-stage-wrap">
+        <div class="hero-meta">
+          <div class="meta-pair">
+            <span class="meta-label">Artist</span>
+            <span class="meta-value">Anung</span>
+          </div>
+          <div class="meta-pair">
+            <span class="meta-label">Year</span>
+            <span class="meta-value">2026</span>
+          </div>
+          <div class="meta-pair">
+            <span class="meta-label">Typology</span>
+            <span class="meta-value">Museum Redesign</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <img
+            class="hero-image"
+            src="/images/zone-01-threshold.png"
+            alt="Threshold Hall, symmetrical entry colonnade framed in reclaimed timber and diffused light panels"
+            width="1920"
+            height="940"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <aside class="hero-placard" aria-label="Exhibition thesis summary">
+            <p class="placard-lead">
+              Interior Design Thesis. Transforming discarded waste into living museum architecture through material precision and spatial storytelling.
+            </p>
+            <div class="placard-rule" aria-hidden="true"></div>
+            <dl class="placard-rows">
+              <div class="placard-row">
+                <dt>Title:</dt>
+                <dd>EXHIB</dd>
+              </div>
+              <div class="placard-row">
+                <dt>Museum:</dt>
+                <dd>Lokale Museum</dd>
+              </div>
+              <div class="placard-row">
+                <dt>Theme:</dt>
+                <dd>Waste to Art</dd>
+              </div>
+              <div class="placard-row">
+                <dt>Designer:</dt>
+                <dd>Anung</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --p: 0;
+    width: 100%;
+    padding-bottom: var(--space-900);
+  }
+
+  .hero-header {
+    width: 100%;
+    max-width: calc(var(--container-max) + (var(--gutter) * 2));
+    margin: 0 auto;
+    padding: var(--space-400) var(--gutter) var(--space-300);
+    box-sizing: border-box;
+  }
+
+  .hero-pin-track {
+    position: relative;
+    height: 155vh;
+  }
+
+  .hero-pin-inner {
+    position: sticky;
+    top: 0;
+    width: 100%;
+  }
+
+  .hero-title {
+    margin: 0;
+    max-width: 680px;
+    font-family: var(--font-sans);
+    font-size: clamp(36px, 4.2vw, 60px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-title-line {
+    display: block;
+    background: linear-gradient(90deg, var(--text-primary) 0%, var(--text-gradient-end) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform-origin: left bottom;
+    animation: heroLineIn 900ms var(--ease-gallery) both;
+  }
+
+  @keyframes heroLineIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 108%, 0) rotate(3.5deg);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+  }
+
+  @keyframes heroFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .hero-stage-wrap {
+    position: relative;
+    width: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding-top: 80px;
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    width: min(var(--container-max), calc(100% - (var(--gutter) * 2)));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-400);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    z-index: 3;
+    transform: translate(-50%, calc(var(--p) * 92px));
+    will-change: transform;
+  }
+
+  .meta-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-100);
+    white-space: nowrap;
+  }
+
+  .meta-label {
+    color: var(--text-tertiary);
+    transition: color 220ms var(--ease-gallery);
+  }
+
+  .meta-value {
+    color: var(--text-primary);
+  }
+
+  .hero.is-expanded .meta-label {
+    color: var(--text-secondary);
+  }
+
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    height: min(calc(100vh - 80px), 940px);
+    overflow: hidden;
+    clip-path: inset(0 calc((1 - var(--p)) * var(--gutter)) 0 calc((1 - var(--p)) * var(--gutter)));
+    will-change: clip-path;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(calc(1.04 - (var(--p) * 0.04)));
+    will-change: transform;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%);
+    opacity: var(--p);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-placard {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    width: min(440px, calc(100% - 32px));
+    padding: var(--space-300);
+    background: var(--surface-light);
+    color: var(--text-dark);
+    border-radius: 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, calc(var(--p) * 0.24));
+    z-index: 4;
+    clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0);
+    opacity: clamp(0, calc((var(--p) - 0.12) / 0.55), 1);
+    transform: translate3d(0, calc((1 - var(--p)) * 28px), 0);
+    will-change: clip-path, transform, opacity;
+  }
+
+  .placard-lead {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+    color: var(--text-dark);
+  }
+
+  .placard-rule {
+    width: 100%;
+    height: 1px;
+    margin: var(--space-300) 0;
+    background: var(--border-light-subtle);
+  }
+
+  .placard-rows {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .placard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-200);
+  }
+
+  .placard-row dt {
+    color: var(--text-dark-secondary);
+  }
+
+  .placard-row dd {
+    margin: 0;
+    color: var(--text-dark);
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding-bottom: var(--space-700);
+    }
+
+    .hero-header {
+      box-sizing: border-box;
+      padding: var(--space-300) 16px;
+    }
+
+    .hero-pin-track {
+      height: auto;
+    }
+
+    .hero-pin-inner {
+      position: static;
+    }
+
+    .hero-stage-wrap {
+      padding-top: 0;
+    }
+
+    .hero-meta {
+      position: static;
+      width: 100%;
+      padding: 0 16px var(--space-200);
+      transform: none;
+      flex-wrap: wrap;
+      gap: var(--space-100) var(--space-300);
+      font-size: 12px;
+    }
+
+    .hero-stage {
+      clip-path: none;
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    .hero-scrim {
+      display: none;
+    }
+
+    .hero-image {
+      transform: none;
+    }
+
+    .hero-placard {
+      position: static;
+      width: auto;
+      margin: var(--space-200) 16px 0;
+      clip-path: none;
+      opacity: 1;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title-line {
+      animation: heroFadeIn 600ms ease both;
+      transform: none;
+    }
+
+    .hero-image,
+    .hero-placard {
+      transform: none;
+    }
+  }
+</style>

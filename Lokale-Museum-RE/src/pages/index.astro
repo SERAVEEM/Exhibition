@@ -1,11 +1,156 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Concept from '../components/Concept.astro';
+import Manifesto from '../components/Manifesto.astro';
+import SpatialJourney from '../components/SpatialJourney.astro';
+import Artist from '../components/Artist.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout>
-	<Welcome />
+  <Navbar />
+  <main id="main-content">
+    <Hero />
+    <Concept />
+    <Manifesto />
+    <SpatialJourney />
+    <Artist />
+  </main>
+  <Footer />
 </Layout>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+  // 1. Stay-Open Haven tilt-up reveals (IntersectionObserver, fires once)
+  const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+  );
+  revealTargets.forEach((el) => observer.observe(el));
+
+  // 2. Active navbar link indicator
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
+  const navSections = ['concept', 'spaces', 'artist']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+        });
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px' }
+  );
+  navSections.forEach((sec) => navObserver.observe(sec));
+
+  // 3. Single rAF-throttled scroll engine: sticky Rumara Hero expand + Manifesto word reveal + subtle parallax
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const heroTrack = document.querySelector<HTMLElement>('[data-hero-track]');
+  const heroInner = document.querySelector<HTMLElement>('[data-hero-inner]');
+  const manifesto = document.querySelector<HTMLElement>('[data-manifesto]');
+  const manifestoWords = Array.from(document.querySelectorAll<HTMLElement>('[data-manifesto-word]'));
+  const parallaxFrames = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+  let heroTarget = 0;
+  let heroCurrent = 0;
+  let rafId = 0;
+
+  const updateManifesto = () => {
+    if (!manifesto || manifestoWords.length === 0) return;
+    const rect = manifesto.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // Progress 0 when section top enters 88% of viewport -> 1 when section bottom reaches 52%
+    const start = vh * 0.88;
+    const end = vh * 0.35;
+    const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+    const litCount = Math.round(progress * manifestoWords.length);
+    manifestoWords.forEach((word, i) => {
+      word.classList.toggle('is-lit', i < litCount);
+    });
+  };
+
+  const updateParallax = () => {
+    if (reducedMotion.matches || mobileQuery.matches) {
+      parallaxFrames.forEach((f) => f.style.setProperty('--parallax-y', '0px'));
+      return;
+    }
+    const vh = window.innerHeight;
+    parallaxFrames.forEach((frame) => {
+      const rect = frame.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > vh + 120) return;
+      const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
+      const shift = Math.max(-22, Math.min(22, centerOffset * 28));
+      frame.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
+    });
+  };
+
+  const tick = () => {
+    if (hero) {
+      if (reducedMotion.matches) {
+        heroCurrent = heroTarget;
+      } else {
+        heroCurrent += (heroTarget - heroCurrent) * 0.14;
+        if (Math.abs(heroTarget - heroCurrent) < 0.001) {
+          heroCurrent = heroTarget;
+        }
+      }
+      hero.style.setProperty('--p', heroCurrent.toFixed(4));
+      hero.classList.toggle('is-expanded', heroCurrent > 0.35);
+    }
+
+    updateManifesto();
+    updateParallax();
+
+    if (hero && heroCurrent !== heroTarget) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  };
+
+  const onScroll = () => {
+    if (hero) {
+      if (mobileQuery.matches) {
+        heroTarget = 1;
+        heroCurrent = 1;
+        hero.style.setProperty('--p', '1');
+        hero.classList.add('is-expanded');
+      } else if (heroTrack && heroInner) {
+        const scrollable = Math.max(240, heroTrack.offsetHeight - heroInner.offsetHeight);
+        const range = Math.max(360, heroTrack.offsetTop + scrollable * 0.72);
+        const raw = Math.min(1, Math.max(0, window.scrollY / range));
+        heroTarget = easeOut(raw);
+      } else {
+        const raw = Math.min(1, Math.max(0, window.scrollY / 360));
+        heroTarget = easeOut(raw);
+      }
+    }
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  mobileQuery.addEventListener('change', onScroll);
+  reducedMotion.addEventListener('change', onScroll);
+
+  onScroll();
+</script>

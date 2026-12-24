@@ -1,0 +1,181 @@
+<section class="artist" id="artist" data-reveal>
+  <div class="container artist-grid">
+    <figure class="artist-portrait-col reveal-fade" style="--delay: 80ms;">
+      <div class="media-frame portrait-box" data-parallax>
+        <img
+          src="/images/artist-anung.png"
+          alt="Portrait of Anung standing beneath an illuminated architectural archway at night"
+          width="640"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="mono-index">PORTRAIT   /   ANUNG   /   INTERIOR DESIGN STUDENT</figcaption>
+    </figure>
+
+    <div class="artist-bio-col">
+      <div class="artist-heading-group">
+        <p class="mono-index reveal-fade" style="--delay: 0ms;">03   MEET THE ARTIST</p>
+        <h2 class="artist-name">
+          <span class="reveal-mask">
+            <span class="reveal-line">Anung</span>
+          </span>
+        </h2>
+        <p class="artist-role reveal-fade" style="--delay: 100ms;">
+          Spatial Designer and Exhibition Creator, Sebelas Maret University
+        </p>
+      </div>
+
+      <blockquote class="artist-quote">
+        <span class="reveal-mask">
+          <span class="reveal-line" style="transition-delay: 120ms;">
+            “I wanted visitors to forget they were standing inside upcycled waste until the space made them feel something first.”
+          </span>
+        </span>
+      </blockquote>
+
+      <p class="artist-bio reveal-fade" style="--delay: 180ms;">
+        Developed as an academic interior design studio thesis, this exhibition reimagines Lokale Museum through the lens of circular craft. Every partition, acoustic wall, and display pedestal asks how cultural institutions can honor heritage without exhausting new material resources.
+      </p>
+
+      <dl class="artist-meta reveal-fade" style="--delay: 240ms;">
+        <div class="meta-cell">
+          <dt class="mono-index">INSTITUTION</dt>
+          <dd>Sebelas Maret University</dd>
+        </div>
+        <div class="meta-cell">
+          <dt class="mono-index">PROJECT SCOPE</dt>
+          <dd>Museum Interior Redesign</dd>
+        </div>
+        <div class="meta-cell">
+          <dt class="mono-index">CORE THEME</dt>
+          <dd>Upcycled Waste as Spatial Art</dd>
+        </div>
+        <div class="meta-cell">
+          <dt class="mono-index">EXHIBITION YEAR</dt>
+          <dd>2026</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .artist {
+    width: 100%;
+    background: var(--surface-primary);
+    padding: var(--space-900) var(--gutter);
+  }
+
+  .artist-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    gap: var(--space-800);
+    align-items: center;
+  }
+
+  .artist-portrait-col {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+  }
+
+  .portrait-box {
+    aspect-ratio: 560 / 640;
+  }
+
+  .mono-index {
+    margin: 0;
+  }
+
+  .artist-bio-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-400);
+  }
+
+  .artist-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+  }
+
+  .artist-name {
+    margin: 0;
+    font-size: clamp(36px, 3.2vw, 48px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .artist-role {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 28px;
+    color: var(--text-secondary);
+  }
+
+  .artist-quote {
+    margin: 0;
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .artist-bio {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-secondary);
+  }
+
+  .artist-meta {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-600);
+  }
+
+  .meta-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--space-200) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .meta-cell dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 1024px) {
+    .artist-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-600);
+    }
+
+    .artist-portrait-col {
+      max-width: 480px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .artist {
+      padding: var(--space-700) 16px;
+    }
+
+    .artist-meta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

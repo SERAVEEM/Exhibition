@@ -1,0 +1,185 @@
+<section class="concept" id="concept" data-reveal>
+  <div class="concept-grid container">
+    <div class="concept-copy">
+      <p class="mono-index reveal-fade" style="--delay: 0ms;">01   CURATORIAL STATEMENT</p>
+
+      <h2 class="concept-heading">
+        <span class="reveal-mask">
+          <span class="reveal-line">Every piece of waste</span>
+        </span>
+        <span class="reveal-mask">
+          <span class="reveal-line" style="transition-delay: 90ms;">carries a second life</span>
+        </span>
+      </h2>
+
+      <p class="concept-body reveal-fade" style="--delay: 140ms;">
+        Cities discard tons of timber offcuts, plastic polymers, paper pulp, and industrial metal every week. Rather than hiding that material trail, this redesign turns reclaimed matter into the architectural skin of the museum itself.
+      </p>
+
+      <p class="concept-body reveal-fade" style="--delay: 200ms;">
+        Each gallery room translates a distinct waste stream into spatial atmosphere: acoustic baffles, carved lattice screens, monolithic plinths, and archival shelving built to honor cultural memory while questioning consumption.
+      </p>
+
+      <div class="pillars reveal-fade" style="--delay: 260ms;">
+        <div class="pillar">
+          <span class="mono-index pillar-num">01</span>
+          <div>
+            <h3 class="pillar-title">Material Recovery</h3>
+            <p class="pillar-desc">Post consumer paper, salvaged wood, and recycled polymers</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="mono-index pillar-num">02</span>
+          <div>
+            <h3 class="pillar-title">Spatial Atmosphere</h3>
+            <p class="pillar-desc">Diffused ceiling light, deep shadow, and calibrated acoustics</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="mono-index pillar-num">03</span>
+          <div>
+            <h3 class="pillar-title">Museum Renewal</h3>
+            <p class="pillar-desc">Reimagining Lokale Museum as an immersive story route</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="concept-media reveal-fade" style="--delay: 120ms;">
+      <div class="media-frame concept-image-box" data-parallax>
+        <img
+          src="/images/zone-02-lattice.png"
+          alt="Shadow Lattice Passage, perforated composite screens filtering light into dark stone"
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="concept-caption">
+        <span class="mono-index">02 / 07   SHADOW LATTICE PASSAGE</span>
+        <span class="caption-desc">Reclaimed composite screens filter light into dark stone</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .concept {
+    width: 100%;
+    background: var(--surface-canvas);
+    padding: var(--space-900) var(--gutter);
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+    gap: var(--space-700);
+    align-items: center;
+  }
+
+  .concept-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-400);
+  }
+
+  .mono-index {
+    margin: 0;
+  }
+
+  .concept-heading {
+    margin: 0;
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .concept-body {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--text-secondary);
+  }
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-300);
+    padding: var(--space-200) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .pillar-num {
+    width: 32px;
+    flex-shrink: 0;
+    padding-top: 3px;
+  }
+
+  .pillar-title {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--text-primary);
+  }
+
+  .pillar-desc {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  .concept-media {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+  }
+
+  .concept-image-box {
+    aspect-ratio: 916 / 620;
+  }
+
+  .concept-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-300);
+  }
+
+  .caption-desc {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 1024px) {
+    .concept-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-600);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .concept {
+      padding: var(--space-700) 16px;
+    }
+
+    .concept-caption {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+  }
+</style>

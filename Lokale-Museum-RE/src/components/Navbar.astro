@@ -1,0 +1,58 @@
+<header class="site-nav">
+  <nav class="nav-inner" aria-label="Primary navigation">
+    <a class="nav-brand" href="#top">EXHIB</a>
+    <ul class="nav-links">
+      <li><a class="nav-link is-active" href="#concept">Concept</a></li>
+      <li><a class="nav-link" href="#spaces">Spaces</a></li>
+      <li><a class="nav-link" href="#artist">Artist</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-nav {
+    width: 100%;
+    padding: var(--space-500) var(--gutter) var(--space-400);
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-400);
+  }
+
+  .nav-brand {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--text-primary);
+  }
+
+  .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+  }
+
+  .nav-link {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--text-secondary);
+    transition: color 300ms var(--ease-gallery);
+  }
+
+  .nav-link.is-active,
+  .nav-link:hover {
+    color: var(--text-primary);
+  }
+</style>
