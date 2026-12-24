@@ -1,3 +1,7 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
 <section class="artist" id="artist">
   <div class="container artist-wrap">
     <div class="rule section-top-rule" data-reveal-rule aria-hidden="true"></div>
@@ -14,7 +18,7 @@
       <figure class="artist-portrait-col">
         <div class="media-frame portrait-box" data-parallax>
           <img
-            src="/images/artist-anung.webp"
+            src={`${base}/images/artist-anung.webp`}
             alt="Portrait of Anung standing beneath an illuminated architectural archway at night"
             width="640"
             height="640"

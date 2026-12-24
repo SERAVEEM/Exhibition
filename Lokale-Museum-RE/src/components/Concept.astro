@@ -1,4 +1,6 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const streams = [
   ['Reclaimed Timber', 'Acoustic baffles & wall joinery'],
   ['Post-Consumer Paper', 'Compressed monolith plinths'],
@@ -34,7 +36,7 @@ const streams = [
       <figure class="concept-media">
         <div class="media-frame concept-image-box" data-parallax>
           <img
-            src="/images/zone-02-lattice.webp"
+            src={`${base}/images/zone-02-lattice.webp`}
             alt="Shadow Lattice Passage, perforated composite screens filtering light into dark stone"
             width="1280"
             height="720"

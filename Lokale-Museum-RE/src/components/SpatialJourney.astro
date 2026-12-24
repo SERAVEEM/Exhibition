@@ -1,3 +1,7 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
 <section class="journey" id="spaces">
   <div class="container journey-inner">
     <div class="journey-intro-wrap">
@@ -20,7 +24,7 @@
     <article class="spread-wide">
       <div class="media-frame img-zone-03" data-parallax>
         <img
-          src="/images/zone-03-monolith.webp"
+          src={`${base}/images/zone-03-monolith.webp`}
           alt="The Monolith Plinth, sculptural centerpiece forged from compressed industrial residue under a suspended light plane"
           width="1280"
           height="720"
@@ -44,7 +48,7 @@
       <article class="pair-left">
         <div class="media-frame img-zone-04" data-parallax>
           <img
-            src="/images/zone-04-archive.webp"
+            src={`${base}/images/zone-04-archive.webp`}
             alt="The Sound Archive, symmetric open shelving holding circular records and archival artifacts"
             width="1280"
             height="720"
@@ -64,7 +68,7 @@
       <article class="pair-right">
         <div class="media-frame img-zone-05" data-parallax>
           <img
-            src="/images/zone-05-listening.webp"
+            src={`${base}/images/zone-05-listening.webp`}
             alt="The Listening Chamber, reclaimed teak paneling wrapping modular acoustic stations beneath a luminous grid ceiling"
             width="1600"
             height="884"
@@ -95,7 +99,7 @@
       </div>
       <div class="media-frame img-zone-06" data-parallax>
         <img
-          src="/images/zone-06-stage.webp"
+          src={`${base}/images/zone-06-stage.webp`}
           alt="Ceremonial Resonance Stage, traditional instruments framed by deep crimson lighting and reclaimed acoustic panels"
           width="1280"
           height="720"
@@ -114,7 +118,7 @@
     <article class="spread-split">
       <div class="media-frame img-zone-07" data-parallax>
         <img
-          src="/images/zone-07-collection.webp"
+          src={`${base}/images/zone-07-collection.webp`}
           alt="The Living Collection Wall, floor to ceiling reclaimed timber grid displaying visual and sonic archives"
           width="1600"
           height="855"

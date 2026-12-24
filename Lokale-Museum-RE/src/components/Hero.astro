@@ -1,3 +1,7 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
 <section class="hero" id="top">
   <div class="hero-header">
     <h1 class="hero-title" data-reveal-hero>
@@ -54,7 +58,7 @@
     <div class="hero-stage">
       <img
         class="hero-image"
-        src="/images/zone-01-threshold.webp"
+        src={`${base}/images/zone-01-threshold.webp`}
         alt="Threshold Hall, symmetrical entry colonnade framed in reclaimed timber and diffused light panels"
         width="1280"
         height="720"
