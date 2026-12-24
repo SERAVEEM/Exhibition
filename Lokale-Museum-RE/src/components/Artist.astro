@@ -1,24 +1,20 @@
-<section class="artist" id="artist" data-reveal>
+<section class="artist" id="artist">
   <div class="container artist-wrap">
-    <div class="rule section-top-rule" aria-hidden="true"></div>
+    <div class="rule section-top-rule" data-reveal-rule aria-hidden="true"></div>
 
     <div class="artist-grid">
-      <div class="artist-heading-group reveal-fade" style="--delay: 0ms;">
-        <p class="eyebrow">The artist</p>
-        <h2 class="artist-name">
-          <span class="reveal-mask">
-            <span class="reveal-line">Anung</span>
-          </span>
-        </h2>
-        <p class="artist-role">
+      <div class="artist-heading-group">
+        <p class="eyebrow"><span data-reveal-lines>The artist</span></p>
+        <h2 class="artist-name" data-reveal-lines>Anung</h2>
+        <p class="artist-role" data-reveal-lines>
           Spatial Designer and Exhibition Creator, Sebelas Maret University
         </p>
       </div>
 
-      <figure class="artist-portrait-col reveal-fade" style="--delay: 80ms;">
+      <figure class="artist-portrait-col">
         <div class="media-frame portrait-box" data-parallax>
           <img
-            src="/images/artist-anung.png"
+            src="/images/artist-anung.webp"
             alt="Portrait of Anung standing beneath an illuminated architectural archway at night"
             width="640"
             height="640"
@@ -26,34 +22,34 @@
             decoding="async"
           />
         </div>
-        <figcaption class="mono-index">PORTRAIT &nbsp;&nbsp;/&nbsp;&nbsp; ANUNG &nbsp;&nbsp;/&nbsp;&nbsp; INTERIOR DESIGN STUDENT</figcaption>
+        <figcaption class="mono-index" data-reveal-lines>PORTRAIT &nbsp;&nbsp;/&nbsp;&nbsp; ANUNG &nbsp;&nbsp;/&nbsp;&nbsp; INTERIOR DESIGN STUDENT</figcaption>
       </figure>
 
       <div class="artist-details-col">
-        <p class="artist-bio reveal-fade" style="--delay: 120ms;">
+        <p class="artist-bio" data-reveal-words>
           Developed as an academic interior design studio thesis, this exhibition reimagines Lokale Museum through the lens of circular craft. Every partition, acoustic wall, and display pedestal asks how cultural institutions can honor heritage without exhausting new material resources.
         </p>
 
-        <dl class="artist-meta reveal-fade" style="--delay: 180ms;">
+        <dl class="artist-meta">
           <div class="meta-cell">
-            <dt class="mono-index">INSTITUTION</dt>
-            <dd>Sebelas Maret University</dd>
+            <dt class="mono-index" data-reveal-lines>INSTITUTION</dt>
+            <dd data-reveal-lines>Sebelas Maret University</dd>
           </div>
           <div class="meta-cell">
-            <dt class="mono-index">PROJECT SCOPE</dt>
-            <dd>Museum Interior Redesign</dd>
+            <dt class="mono-index" data-reveal-lines>PROJECT SCOPE</dt>
+            <dd data-reveal-lines>Museum Interior Redesign</dd>
           </div>
           <div class="meta-cell">
-            <dt class="mono-index">CORE THEME</dt>
-            <dd>Upcycled Waste as Spatial Art</dd>
+            <dt class="mono-index" data-reveal-lines>CORE THEME</dt>
+            <dd data-reveal-lines>Upcycled Waste as Spatial Art</dd>
           </div>
           <div class="meta-cell">
-            <dt class="mono-index">EXHIBITION YEAR</dt>
-            <dd>2026</dd>
+            <dt class="mono-index" data-reveal-lines>EXHIBITION YEAR</dt>
+            <dd data-reveal-lines>2026</dd>
           </div>
         </dl>
 
-        <div class="cta-row reveal-fade" style="--delay: 240ms;">
+        <div class="cta-row" data-reveal-item>
           <a class="cta-primary" href="mailto:anungarman@gmail.com">
             <span>Email Anung</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -71,7 +67,7 @@
               <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
             </svg>
           </a>
-          <a class="cta-email-link" href="mailto:anungarman@gmail.com">anungarman@gmail.com</a>
+          <a class="cta-email-link" href="mailto:anungarman@gmail.com" data-reveal-lines>anungarman@gmail.com</a>
         </div>
       </div>
     </div>
@@ -89,10 +85,6 @@
     display: flex;
     flex-direction: column;
     gap: 48px;
-  }
-
-  .section-top-rule {
-    display: none;
   }
 
   .artist-grid {
@@ -134,9 +126,9 @@
 
   .artist-name {
     margin: 0;
-    font-size: clamp(34px, 3.6vw, 64px);
-    font-weight: 400;
-    line-height: 1;
+    font-size: clamp(34px, 3vw, 48px);
+    font-weight: 600;
+    line-height: 1.05;
     letter-spacing: -0.03em;
     color: var(--text-primary);
   }
@@ -144,7 +136,7 @@
   .artist-role {
     margin: 0;
     font-size: 18px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 28px;
     color: var(--text-secondary);
   }
@@ -181,7 +173,7 @@
   .meta-cell dd {
     margin: 0;
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 24px;
     color: var(--text-primary);
   }
@@ -201,7 +193,7 @@
     justify-content: center;
     gap: 10px;
     height: 48px;
-    padding: 0 20px;
+    padding: 0 24px;
     border-radius: 0;
     font-size: 14px;
     line-height: 20px;
@@ -216,6 +208,7 @@
     background: var(--surface-light);
     color: var(--text-dark);
     border: 1px solid var(--surface-light);
+    font-weight: 500;
   }
 
   .cta-primary:hover {
@@ -227,6 +220,7 @@
     background: transparent;
     color: var(--text-lead);
     border: 1px solid var(--border-cta);
+    font-family: var(--font-mono);
     font-size: 13px;
   }
 
@@ -241,8 +235,10 @@
   }
 
   .cta-email-link {
+    font-family: var(--font-mono);
     font-size: 13px;
     line-height: 20px;
+    letter-spacing: 0.02em;
     color: var(--text-tertiary);
     transition: color 250ms var(--ease-gallery);
   }
@@ -261,10 +257,6 @@
       gap: 40px;
     }
 
-    .section-top-rule {
-      display: block;
-    }
-
     .artist-grid {
       grid-template-columns: 290px minmax(0, 1fr);
       column-gap: 36px;
@@ -281,7 +273,8 @@
     }
 
     .artist-name {
-      font-size: 48px;
+      font-size: 40px;
+      line-height: 44px;
     }
 
     .artist-role,
@@ -291,11 +284,17 @@
     }
 
     .artist-details-col {
-      gap: 28px;
+      gap: 24px;
     }
 
     .meta-cell dd {
       font-size: 14px;
+      line-height: 20px;
+    }
+
+    .cta-primary,
+    .cta-secondary {
+      padding: 0 20px;
     }
   }
 
@@ -324,7 +323,7 @@
     }
 
     .artist-role {
-      font-size: 14px;
+      font-size: 15px;
       line-height: 22px;
     }
 
@@ -339,6 +338,11 @@
 
     .meta-cell {
       padding: 12px 0;
+    }
+
+    .meta-cell dd {
+      font-size: 15px;
+      line-height: 22px;
     }
 
     .cta-row {

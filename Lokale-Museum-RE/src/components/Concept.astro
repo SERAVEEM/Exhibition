@@ -6,41 +6,35 @@ const streams = [
   ['Recycled Textile Felt', 'Resonant performance backdrop'],
   ['Reclaimed Dark Stone', 'Terrazzo floors & plinth bases'],
 ];
-
-const quoteWords = [
-  'I', 'wanted', 'visitors', 'to', 'forget', 'they', 'were',
-  'standing', 'inside', 'upcycled', 'waste', 'until', 'the',
-  'space', 'made', 'them', 'feel', 'something', 'first.',
-];
 ---
 
 <section class="concept" id="concept">
   <div class="container concept-stack">
-    <div class="concept-top" data-reveal>
-      <div class="concept-header reveal-fade" style="--delay: 0ms;">
-        <p class="eyebrow">Curatorial concept</p>
-        <div class="rule" aria-hidden="true"></div>
+    <div class="concept-top">
+      <div class="concept-header">
+        <p class="eyebrow"><span data-reveal-lines>Curatorial concept</span></p>
+        <div class="rule" data-reveal-rule aria-hidden="true"></div>
       </div>
 
-      <div class="concept-copy-group reveal-fade" style="--delay: 80ms;">
-        <p class="concept-narrative">
+      <div class="concept-copy-group">
+        <p class="concept-narrative" data-reveal-words>
           Every gallery room translates an urban waste stream into spatial atmosphere, turning salvaged timber, paper pulp, and recycled polymers into quiet museum architecture.
         </p>
 
         <dl class="streams-table">
           {streams.map(([name, role]) => (
             <div class="stream-row">
-              <dt>{name}</dt>
-              <dd>{role}</dd>
+              <dt data-reveal-lines>{name}</dt>
+              <dd data-reveal-lines>{role}</dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <figure class="concept-media reveal-fade" style="--delay: 140ms;">
+      <figure class="concept-media">
         <div class="media-frame concept-image-box" data-parallax>
           <img
-            src="/images/zone-02-lattice.png"
+            src="/images/zone-02-lattice.webp"
             alt="Shadow Lattice Passage, perforated composite screens filtering light into dark stone"
             width="1280"
             height="720"
@@ -49,27 +43,24 @@ const quoteWords = [
           />
         </div>
         <figcaption class="concept-caption">
-          <span class="mono-index">02 / 07 &nbsp;&nbsp;SHADOW LATTICE PASSAGE</span>
-          <span class="caption-desc">Reclaimed composite screens filter light into dark stone</span>
+          <span class="mono-index" data-reveal-lines>02 / 07 &nbsp;&nbsp;SHADOW LATTICE PASSAGE</span>
+          <span class="caption-desc" data-reveal-lines>Reclaimed composite screens filter light into dark stone</span>
         </figcaption>
       </figure>
     </div>
 
-    <div class="quote-band" data-manifesto data-reveal>
+    <div class="quote-band">
       <div class="quote-spacer" aria-hidden="true"></div>
-      <div class="quote-col reveal-fade" style="--delay: 100ms;">
+      <div class="quote-col">
         <blockquote class="pull-quote">
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <p class="quote-text">
-            {quoteWords.map((word) => (
-              <span class="manifesto-word" data-manifesto-word>{word} </span>
-            ))}
-            <span class="manifesto-word" data-manifesto-word aria-hidden="true">“</span>
+          <span class="quote-mark" data-reveal-lines aria-hidden="true">“</span>
+          <p class="quote-text" data-reveal-words>
+            I wanted visitors to forget they were standing inside upcycled waste until the space made them feel something first.
           </p>
         </blockquote>
         <p class="quote-attribution">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>Anung, Interior Design Thesis 2026</span>
+          <span data-reveal-lines>Anung, Interior Design Thesis 2026</span>
         </p>
       </div>
     </div>
@@ -135,7 +126,7 @@ const quoteWords = [
     justify-content: space-between;
     gap: 16px;
     min-height: 49px;
-    padding: 12px 0;
+    padding: 14px 0;
     border-bottom: 1px solid var(--border-subtle);
     font-size: 14px;
     line-height: 20px;
@@ -207,21 +198,11 @@ const quoteWords = [
   .quote-text {
     margin: 0;
     font-size: clamp(26px, 3vw, 52px);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.19;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     color: var(--text-quote);
     text-wrap: pretty;
-  }
-
-  .manifesto-word {
-    opacity: 0.25;
-    transition: opacity 420ms var(--ease-gallery);
-    will-change: opacity;
-  }
-
-  .manifesto-word.is-lit {
-    opacity: 1;
   }
 
   .quote-attribution {
@@ -236,8 +217,8 @@ const quoteWords = [
   }
 
   .eyebrow-dot {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     flex-shrink: 0;
     background: var(--text-primary);
   }
@@ -271,7 +252,13 @@ const quoteWords = [
 
     .concept-narrative {
       font-size: 16px;
-      line-height: 26px;
+      line-height: 25px;
+    }
+
+    .stream-row {
+      padding: 11px 0;
+      font-size: 13px;
+      line-height: 18px;
     }
 
     .concept-image-box {
@@ -287,6 +274,11 @@ const quoteWords = [
     .quote-text {
       font-size: 36px;
       line-height: 44px;
+    }
+
+    .quote-attribution {
+      padding-left: 28px;
+      font-size: 13px;
     }
   }
 
@@ -319,6 +311,13 @@ const quoteWords = [
       align-items: flex-start;
       gap: 4px;
       padding: 12px 0;
+      font-size: 13px;
+    }
+
+    .stream-row dt {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
     }
 
     .stream-row dd {
@@ -337,8 +336,8 @@ const quoteWords = [
     }
 
     .caption-desc {
-      font-size: 12px;
-      line-height: 16px;
+      font-size: 13px;
+      line-height: 18px;
     }
 
     .quote-band {
@@ -362,10 +361,11 @@ const quoteWords = [
     .quote-text {
       font-size: 26px;
       line-height: 34px;
+      letter-spacing: -0.02em;
     }
 
     .quote-attribution {
-      padding-left: 0;
+      padding-left: 22px;
       font-size: 13px;
     }
   }

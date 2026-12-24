@@ -1,30 +1,30 @@
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="rule" aria-hidden="true"></div>
+    <div class="rule" data-reveal-rule aria-hidden="true"></div>
 
     <div class="footer-top">
       <div class="footer-credit">
-        <p class="credit-title">Anung, Interior Design Exhibition</p>
-        <p class="credit-sub">Lokale Museum Redesign / Sebelas Maret University</p>
+        <p class="credit-title" data-reveal-lines>Anung, Interior Design Exhibition</p>
+        <p class="credit-sub" data-reveal-lines>Lokale Museum Redesign / Sebelas Maret University</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#concept">Concept</a>
-        <a href="#spaces">Spaces</a>
-        <a href="#artist">Artist</a>
+        <a href="#concept" data-reveal-lines>Concept</a>
+        <a href="#spaces" data-reveal-lines>Spaces</a>
+        <a href="#artist" data-reveal-lines>Artist</a>
       </nav>
 
       <div class="footer-contact">
-        <a href="mailto:anungarman@gmail.com">anungarman@gmail.com</a>
-        <a href="https://instagram.com/anung005" target="_blank" rel="noreferrer">@anung005</a>
+        <a href="mailto:anungarman@gmail.com" data-reveal-lines>anungarman@gmail.com</a>
+        <a href="https://instagram.com/anung005" target="_blank" rel="noreferrer" data-reveal-lines>@anung005</a>
       </div>
     </div>
 
-    <p class="footer-wordmark" aria-hidden="true">EXHIB</p>
+    <p class="footer-wordmark" data-reveal-lines aria-hidden="true">EXHIB</p>
 
     <div class="footer-bottom">
-      <span class="mono-index">EXHIB 2026</span>
-      <span class="footer-note">Museum Redesign Portfolio by Anung</span>
+      <span class="mono-index" data-reveal-lines>EXHIB 2026</span>
+      <span class="footer-note" data-reveal-lines>Museum Redesign Portfolio by Anung</span>
     </div>
   </div>
 </footer>
@@ -58,7 +58,7 @@
   .credit-title {
     margin: 0;
     font-size: 18px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 28px;
     color: var(--text-primary);
   }
@@ -75,6 +75,7 @@
     align-items: center;
     gap: 32px;
     font-size: 14px;
+    font-weight: 500;
     line-height: 20px;
     color: var(--text-secondary);
   }
@@ -89,15 +90,17 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
+    font-family: var(--font-mono);
     font-size: 14px;
     line-height: 20px;
+    letter-spacing: 0.02em;
     color: var(--text-secondary);
   }
 
   .footer-wordmark {
     margin: 0;
     font-size: 128px;
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1;
     letter-spacing: -0.04em;
     color: var(--text-primary);
@@ -125,6 +128,10 @@
       gap: 48px;
     }
 
+    .footer-nav {
+      gap: 24px;
+    }
+
     .footer-wordmark {
       font-size: 88px;
     }
@@ -144,6 +151,16 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 20px;
+    }
+
+    .footer-nav {
+      gap: 24px;
+    }
+
+    .footer-nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
     }
 
     .footer-contact {
